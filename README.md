@@ -96,6 +96,14 @@ lives at home. Switching one off only hides it.
 - Books without an image keep their generated cover; nothing external is
   ever required.
 
+### Finding genres
+
+Imported books usually arrive without a genre. When some have none, the Library
+shows a **Find genres** button: choose a shelf and the books to check, then go
+through them one at a time. Each gets up to three suggestions based on what Open
+Library files it under, with the genres you already use first and in your
+spelling. Pick one, type your own, or skip; every choice is saved straight away.
+
 ### Search, filter, sort
 
 Free-text search across titles, authors, genres, and notes; status filter

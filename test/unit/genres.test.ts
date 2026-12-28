@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { favoriteGenres, suggestGenres } from "@/lib/genres";
+import { favoriteGenres, missingGenre, suggestGenres } from "@/lib/genres";
+import type { Book } from "@/lib/types";
 import subjects from "./fixtures/openLibrarySubjects.json"; // as Open Library returned them
 
 const favorites = (...genres: string[]) => genres.map((genre) => ({ genre, books: 1 }));
@@ -30,6 +31,17 @@ describe("favoriteGenres", () => {
 
   it("is empty for a library without genres", () => {
     expect(favoriteGenres([{ genre: undefined }])).toEqual([]);
+  });
+});
+
+describe("missingGenre", () => {
+  const book = (title: string, status: Book["status"], genre?: string) => ({ title, status, genre }) as Book;
+  const books = [book("B", "read"), book("C", "read", "Horror"), book("A", "read", "  "), book("D", "reading")];
+
+  it("lists a shelf's books without a genre, by title", () => {
+    expect(missingGenre(books, "read").map((b) => b.title)).toEqual(["A", "B"]);
+    expect(missingGenre(books, "all").map((b) => b.title)).toEqual(["A", "B", "D"]);
+    expect(missingGenre(books, "dnf")).toEqual([]);
   });
 });
 

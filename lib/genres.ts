@@ -1,4 +1,4 @@
-import type { Book } from "./types";
+import type { Book, BookStatus } from "./types";
 
 // Genre suggestions for books that have none, from Open Library's "subjects".
 //
@@ -126,6 +126,13 @@ export function favoriteGenres(books: Pick<Book, "genre">[]): FavoriteGenre[] {
       books: [...spellings.values()].reduce((n, c) => n + c, 0),
     }))
     .sort((a, b) => b.books - a.books || a.genre.localeCompare(b.genre));
+}
+
+// The books on a shelf that have no genre, by title.
+export function missingGenre(books: Book[], shelf: BookStatus | "all"): Book[] {
+  return books
+    .filter((b) => !b.genre?.trim() && (shelf === "all" || b.status === shelf))
+    .sort((a, b) => a.title.localeCompare(b.title));
 }
 
 // The same for every spelling of a genre. A name with no letters or digits

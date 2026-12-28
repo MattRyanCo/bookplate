@@ -1983,6 +1983,114 @@ input.square-radio:focus-visible {
   color: var(--hair);
 }
 
+/* ---------- Genre finder (components/GenreFinder.tsx) ---------- */
+
+.dialog--genres {
+  max-width: 560px;
+}
+
+.dialog--genres .confirm-title {
+  padding-right: 40px; /* clear of the close button */
+}
+
+.genres-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-top: 18px;
+}
+
+.genres-list {
+  max-height: min(380px, calc(100vh - 340px));
+}
+
+.genres-choice input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.dialog--genres .btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.genres-count {
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.genres-review {
+  display: flex;
+  gap: 24px;
+}
+
+.genres-cover {
+  flex: 0 0 130px;
+}
+
+.genres-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dialog--genres .genres-title {
+  padding-right: 0;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+/* Focused by script on each new book, only so the keyboard starts there. */
+.genres-title:focus {
+  outline: none;
+}
+
+/* Room for three suggestions, so the buttons below don't move as they load. */
+.genres-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 152px;
+  margin: 16px 0 18px;
+}
+
+.genres-suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+
+.genres-favorite {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.genres-own .search {
+  min-width: 0;
+}
+
+.genres-actions {
+  justify-content: space-between;
+}
+
+@media (max-width: 640px) {
+  .genres-review {
+    gap: 16px;
+  }
+
+  .genres-cover {
+    flex-basis: 76px;
+  }
+}
+
 /* ---------- Catalogue search ---------- */
 
 .search-row {
