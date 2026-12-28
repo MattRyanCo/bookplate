@@ -8,12 +8,14 @@ import { averageRating } from "@/lib/ratings";
 import { hasBeenRead, startReread } from "@/lib/reads";
 import { apiFetch, putJson } from "@/lib/api";
 import { newId } from "@/lib/id";
+import { missingGenre } from "@/lib/genres";
 import Toolbar, { StatusFilter } from "@/components/Toolbar";
 import CoverGrid from "@/components/CoverGrid";
 import BookDetail from "@/components/BookDetail";
 import BookForm, { CoverAction } from "@/components/BookForm";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import FinishDialog from "@/components/FinishDialog";
+import GenreFinder from "@/components/GenreFinder";
 import Spinner from "@/components/Spinner";
 
 // Fire-and-forget removal of a stored cover file.
@@ -50,6 +52,7 @@ export default function Home() {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Book | null>(null);
   const [pendingDelete, setPendingDelete] = useState<Book | null>(null);
+  const [findingGenres, setFindingGenres] = useState(false);
   const [pendingFinish, setPendingFinish] = useState<Book | null>(null);
 
   const [loadError, setLoadError] = useState(false);
@@ -132,6 +135,24 @@ export default function Home() {
   };
   const saveBook = (book: Book, onRefused?: () => void) => persist(putJson(`/api/books/${book.id}`, book), onRefused);
   const removeBook = (id: string) => persist(apiFetch(`/api/books/${id}`, { method: "DELETE" }));
+
+  // Saves a genre picked in the genre finder, which shows any problem itself:
+  // it covers the message above the library.
+  const saveGenre = async (id: string, genre: string): Promise<string | null> => {
+    const book = books?.find((b) => b.id === id);
+    if (!book) return "This book is no longer in your library.";
+    try {
+      const res = await putJson(`/api/books/${id}`, { ...book, genre });
+      if (!res.ok) {
+        const data: { error?: string } = await res.json().catch(() => ({}));
+        return data.error ?? "The genre could not be saved.";
+      }
+    } catch {
+      return "The genre could not be saved. Is the server still running?";
+    }
+    setBooks((prev) => prev!.map((b) => (b.id === id ? { ...b, genre } : b)));
+    return null;
+  };
 
   // One update per book per day: a second one the same day replaces it.
   const logProgress = (entry: ProgressEntry) => {
@@ -289,6 +310,7 @@ export default function Home() {
           setEditing(null);
           setFormOpen(true);
         }}
+        onFindGenres={books && missingGenre(books, "all").length > 0 ? () => setFindingGenres(true) : undefined}
       />
 
       {books === null ? (
@@ -342,6 +364,15 @@ export default function Home() {
             setFormOpen(false);
             setEditing(null);
           }}
+        />
+      )}
+
+      {findingGenres && books && (
+        <GenreFinder
+          books={books}
+          initialShelf={status}
+          onSave={saveGenre}
+          onClose={() => setFindingGenres(false)}
         />
       )}
 

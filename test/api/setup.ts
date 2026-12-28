@@ -3,6 +3,7 @@ import { cpSync, createWriteStream, existsSync, mkdtempSync, rmSync } from "fs";
 import { createServer } from "net";
 import { tmpdir } from "os";
 import path from "path";
+import { pathToFileURL } from "url";
 import type { TestProject } from "vitest/node";
 import { createDatabase, dropDatabase } from "./db";
 import { MAILPIT_URL, SMTP_PORT } from "./mailpit";
@@ -161,6 +162,8 @@ export default async function setup(project: TestProject) {
     startServer("plain", {
       ...storage("plain"),
       METRICS_TOKEN,
+      // Open Library's part is played by a stand-in (the genre tests).
+      NODE_OPTIONS: `--import ${pathToFileURL(path.join(ROOT, "test/fixtures/fakeOpenLibrary.mjs"))}`,
       LEGAL_DIR: path.join(ROOT, "test/fixtures/legal"),
       NEWSLETTER: "true",
     }),

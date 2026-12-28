@@ -15,9 +15,20 @@ interface Props {
   onShowNotes: (v: boolean) => void;
   counts: Record<StatusFilter, number>;
   onAdd: () => void;
+  onFindGenres?: () => void; // absent when every book has a genre
 }
 
-export default function Toolbar({ query, onQuery, status, onStatus, showNotes, onShowNotes, counts, onAdd }: Props) {
+export default function Toolbar({
+  query,
+  onQuery,
+  status,
+  onStatus,
+  showNotes,
+  onShowNotes,
+  counts,
+  onAdd,
+  onFindGenres,
+}: Props) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -58,6 +69,11 @@ export default function Toolbar({ query, onQuery, status, onStatus, showNotes, o
             </span>
           )}
         </button>
+        {onFindGenres && (
+          <button type="button" className="btn" aria-haspopup="dialog" onClick={onFindGenres}>
+            Find genres
+          </button>
+        )}
         <button type="button" className="btn btn--primary" onClick={onAdd}>
           + Add book
         </button>
